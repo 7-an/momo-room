@@ -1,4 +1,4 @@
-import { persona } from './persona.js?v=20261030e';
+import { persona } from './persona.js?v=20261202a';
 // Read-only queries over persona data. Pass another persona object to test alternatives.
 export { persona };
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

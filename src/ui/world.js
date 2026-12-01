@@ -1,12 +1,12 @@
-import { friendship, whereabouts, awaySummary, dayKey } from '../core/index.js?v=20261030e';
-import { stageFor } from '../content/dialogue.js?v=20261030e';
-import { followup } from '../content/journey.js?v=20261030e';
-import { arrivalLine } from '../content/world.js?v=20261030e';
-import { placeById } from '../content/town.js?v=20261030e';
-import { state, save, worldNow } from './session.js?v=20261030e';
-import { render } from './render.js?v=20261030e';
-import { $, toast, speak } from './dom.js?v=20261030e';
-import { resetPose } from './effects.js?v=20261030e';
+import { friendship, whereabouts, awaySummary, dayKey } from '../core/index.js?v=20261202a';
+import { stageFor } from '../content/dialogue.js?v=20261202a';
+import { followup } from '../content/journey.js?v=20261202a';
+import { arrivalLine } from '../content/world.js?v=20261202a';
+import { placeById } from '../content/town.js?v=20261202a';
+import { state, save, worldNow } from './session.js?v=20261202a';
+import { render } from './render.js?v=20261202a';
+import { $, toast, speak } from './dom.js?v=20261202a';
+import { resetPose } from './effects.js?v=20261202a';
 
 // What the player last saw her doing, so a change in her schedule gets a fresh line.
 let lastScene = '';

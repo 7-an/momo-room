@@ -1,15 +1,16 @@
-import { DEFAULT_NAME, friendship, canInteract, canMeet } from '../core/index.js?v=20261030e';
-import { actionLines } from '../content/dialogue.js?v=20261030e';
-import { state, save, worldNow } from './session.js?v=20261030e';
-import { render } from './render.js?v=20261030e';
-import { $, toast, speak } from './dom.js?v=20261030e';
-import { sound } from './audio.js?v=20261030e';
-import { act } from './actions.js?v=20261030e';
-import { contact } from './chat.js?v=20261030e';
-import { openPlay } from './play.js?v=20261030e';
-import { openMap } from './map.js?v=20261030e';
-import { openGuide } from './guide.js?v=20261030e';
-import { openAlbum } from './stories.js?v=20261030e';
+import { DEFAULT_NAME, friendship, canInteract, canMeet } from '../core/index.js?v=20261202a';
+import { actionLines } from '../content/dialogue.js?v=20261202a';
+import { state, save, worldNow } from './session.js?v=20261202a';
+import { render } from './render.js?v=20261202a';
+import { $, toast, speak } from './dom.js?v=20261202a';
+import { sound } from './audio.js?v=20261202a';
+import { act } from './actions.js?v=20261202a';
+import { contact } from './chat.js?v=20261202a';
+import { openPlay } from './play.js?v=20261202a';
+import { openMap } from './map.js?v=20261202a';
+import { openGuide } from './guide.js?v=20261202a';
+import { openAlbum } from './stories.js?v=20261202a';
+import { openNight } from './night.js?v=20261202a';
 
 // Petting needs the relationship, her being here and awake, and the place to allow it.
 const canPet = () => canInteract(state, 'pet').ok && canMeet(state, 'pet', worldNow()).ok && !state.sleeping;
@@ -42,10 +43,12 @@ export function initRoom() {
   // Keyboard activation arrives as a click with no pointer detail.
   $('#character').addEventListener('click', event => { if (event.detail === 0) { if (canPet()) act('pet'); else contact(); } });
 
+  $('#night-open').addEventListener('click', () => openNight());
   $('#map-open').addEventListener('click', openMap);
   $('#guide-open').addEventListener('click', openGuide);
   $('#album-open').addEventListener('click', openAlbum);
   $('#tab-room').addEventListener('click', () => { document.querySelector('dialog[open]')?.close(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('#tab-night').addEventListener('click', () => openNight());
   $('#tab-map').addEventListener('click', openMap);
   $('#tab-guide').addEventListener('click', openGuide);
   $('#tab-album').addEventListener('click', openAlbum);

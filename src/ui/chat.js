@@ -1,9 +1,9 @@
-import { applyElapsed, friendship, canMeet } from '../core/index.js?v=20261030e';
-import { topics } from '../content/journey.js?v=20261030e';
-import { state, save, greetCoolingDown, worldNow } from './session.js?v=20261030e';
-import { render } from './render.js?v=20261030e';
-import { $, toast, icon } from './dom.js?v=20261030e';
-import { act } from './actions.js?v=20261030e';
+import { applyElapsed, friendship, canMeet } from '../core/index.js?v=20261202a';
+import { topics } from '../content/journey.js?v=20261202a';
+import { state, save, greetCoolingDown, worldNow } from './session.js?v=20261202a';
+import { render } from './render.js?v=20261202a';
+import { $, toast, icon } from './dom.js?v=20261202a';
+import { act } from './actions.js?v=20261202a';
 
 let selectedTopic = null;
 // Tapping her: a plain hello while strangers or while she sleeps, a chat otherwise.

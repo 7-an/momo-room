@@ -1,11 +1,12 @@
-import { friendship, canInteract, canMeet, dailyPlan, whereabouts, clockOf, phaseOf, weatherOf, moodOf, patienceFor } from '../core/index.js?v=20261030e';
-import { stageFor } from '../content/dialogue.js?v=20261030e';
-import { memoryDefinitions } from '../content/journey.js?v=20261030e';
-import { placeById } from '../content/town.js?v=20261030e';
-import { persona, minutesOf } from '../persona/index.js?v=20261030e';
-import { state, greetCoolingDown, worldNow } from './session.js?v=20261030e';
-import { $, el } from './dom.js?v=20261030e';
-import { settlePose, syncSleepEffect } from './effects.js?v=20261030e';
+import { friendship, canInteract, canMeet, dailyPlan, whereabouts, clockOf, phaseOf, weatherOf, moodOf, patienceFor, unopenedCount } from '../core/index.js?v=20261202a';
+import { stageFor } from '../content/dialogue.js?v=20261202a';
+import { memoryDefinitions } from '../content/journey.js?v=20261202a';
+import { placeById } from '../content/town.js?v=20261202a';
+import { NIGHT_NOTES, NIGHT_FEATURES } from '../content/night.js?v=20261202a';
+import { persona, minutesOf } from '../persona/index.js?v=20261202a';
+import { state, greetCoolingDown, worldNow } from './session.js?v=20261202a';
+import { $, el } from './dom.js?v=20261202a';
+import { settlePose, syncSleepEffect } from './effects.js?v=20261202a';
 
 const hints = { greet: '', play: '来比一局', feed: '草莓挑得不错', gift: '10 颗星星糖', sleep: '休息一小会儿', pet: '只准摸一下', wash: '水温刚刚好' };
 // What the button says once she's getting tired of it. `soon`: the last one before that.
@@ -94,6 +95,11 @@ export function render() {
   $('#sound-button').setAttribute('aria-label', state.sound ? '关闭音效' : '开启音效');
   const unseen = Math.max(0, state.discoveries.length - state.world.seen);
   for (const id of ['#guide-badge', '#tab-guide-badge']) { $(id).hidden = !unseen; $(id).textContent = unseen; }
+  const freshNotes = NIGHT_FEATURES.notes ? unopenedCount(state, NIGHT_NOTES) : 0;
+  for (const id of ['#night-badge', '#tab-night-badge']) { $(id).hidden = !freshNotes; $(id).textContent = freshNotes; }
+  const isNight = phaseOf(now) === 'night';
+  $('#night-open').classList.toggle('night-glow', isNight);
+  $('#tab-night').classList.toggle('night-glow', isNight);
   const memories = state.journey.memories;
   $('#album-count').textContent = memories.length;
   $('#album-count').hidden = !memories.length;

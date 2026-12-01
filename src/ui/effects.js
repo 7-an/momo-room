@@ -1,6 +1,6 @@
-import { whereabouts } from '../core/index.js?v=20261030e';
-import { state, worldNow } from './session.js?v=20261030e';
-import { $ } from './dom.js?v=20261030e';
+import { whereabouts } from '../core/index.js?v=20261202a';
+import { state, worldNow } from './session.js?v=20261202a';
+import { $ } from './dom.js?v=20261202a';
 let reactionTimeout = null, sleepEffectInterval = null;
 const EATING = ['breakfast', 'lunch', 'tea', 'dinner'];
 // The sprite class she rests in between reactions: asleep, eating, or idle.

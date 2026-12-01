@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&amp;display=swap">
-  <link rel="stylesheet" href="./style.css?v=20261030e">
-  <script src="./app.js?v=20261030e" type="module"></script>
+  <link rel="stylesheet" href="./style.css?v=20261202a">
+  <script src="./app.js?v=20261202a" type="module"></script>
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true"><defs>
@@ -44,6 +44,7 @@
     <symbol id="i-noise" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5V4Zm5 5 6 6m0-6-6 6"/></symbol>
     <symbol id="i-speech" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8 10h8M8 14h5"/></symbol>
     <symbol id="i-question" viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 4h8l3 8H5l3-8Z"/><path d="M12 12v8M8 20h8M15 12v3"/></symbol>
   </defs></svg>
 
   <div class="app" id="app" data-phase="day" data-place="home" data-weather="sunny">
@@ -60,6 +61,7 @@
         </div>
         <div class="top-tools">
           <div class="card candy" title="星星糖"><svg aria-hidden="true"><use href="#i-star"/></svg><strong id="coin-count">0</strong><span>星星糖</span></div>
+          <button class="round wide-only night-btn" id="night-open" aria-label="小夜灯 · 睡不着的角落" title="小夜灯 · 睡不着的角落"><svg aria-hidden="true"><use href="#i-lamp"/></svg><span class="badge night-badge" id="night-badge" hidden></span></button>
           <button class="round wide-only" id="map-open" aria-label="小镇地图"><svg aria-hidden="true"><use href="#i-map"/></svg></button>
           <button class="round wide-only" id="guide-open" aria-label="她的喜好图鉴"><svg aria-hidden="true"><use href="#i-book"/></svg><span class="badge" id="guide-badge" hidden></span></button>
           <button class="round wide-only" id="album-open" aria-label="回忆小册"><svg aria-hidden="true"><use href="#i-album"/></svg><span class="badge quiet" id="album-count">0</span></button>
@@ -170,11 +172,27 @@
 
     <nav class="tabbar" aria-label="主导航">
       <button id="tab-room" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg>房间</button>
+      <button id="tab-night" class="tab-night"><svg aria-hidden="true"><use href="#i-lamp"/></svg>夜灯<span class="badge night-badge" id="tab-night-badge" hidden></span></button>
       <button id="tab-map"><svg aria-hidden="true"><use href="#i-map"/></svg>小镇</button>
       <button id="tab-guide"><svg aria-hidden="true"><use href="#i-book"/></svg>图鉴<span class="badge" id="tab-guide-badge" hidden></span></button>
       <button id="tab-album"><svg aria-hidden="true"><use href="#i-album"/></svg>回忆</button>
     </nav>
   </div>
+
+  <dialog id="night-dialog" class="sheet night-sheet" aria-labelledby="night-title">
+    <div class="night-layout">
+      <div class="night-head">
+        <div>
+          <span class="night-eyebrow">NIGHT LAMP · QUIET CORNER</span>
+          <h2 id="night-title">睡不着的角落</h2>
+          <p class="night-muted">不管几点点进来，这盏暖灯都亮着。不用说话也没关系。</p>
+        </div>
+        <button class="round night-close" id="night-close" aria-label="关闭小夜灯"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="night-tabs" id="night-tabs" role="tablist" aria-label="小夜灯功能"></div>
+      <div class="night-body" id="night-body"></div>
+    </div>
+  </dialog>
 
   <dialog id="map-dialog" class="sheet" aria-labelledby="map-title">
     <div class="map-layout">
@@ -215,7 +233,7 @@
   </dialog>
 
   <dialog id="settings-dialog"><form method="dialog" class="dialog-content"><button class="dialog-close round" aria-label="关闭设置" value="cancel"><svg aria-hidden="true"><use href="#i-close"/></svg></button><span class="eyebrow">MAKE IT YOURS</span><h2>你们的小房间</h2><label for="name-input">给她起个名字</label><input id="name-input" maxlength="12" placeholder="啵啵" autocomplete="off"><p>名字最多 12 个字。<span id="save-status">进度已保存</span>在当前浏览器。</p><button type="submit" value="save" class="primary-button">保存名字</button><button type="button" id="help-button" class="text-button">怎么玩？</button></form></dialog>
-  <dialog id="help-dialog"><div class="dialog-content"><button class="dialog-close round" id="help-close" aria-label="关闭说明"><svg aria-hidden="true"><use href="#i-close"/></svg></button><span class="eyebrow">A LITTLE GUIDE</span><h2>从陌生人，慢慢认识</h2><p>此游戏纯为虚构。</p><p>小镇跟着你设备上的时间走。她有自己的作息：早上在家，上午去书店，中午在面包坊，下午喝茶，傍晚去湖边，夜里睡觉。你在哪个时间来，就会遇到正在做那件事的她。她不在的时候，打开小镇地图去找她。</p><p>Lv. 1 是陌生人，只能打招呼；Lv. 2 开放聊天、接星星，以及书店和公园；Lv. 3 能带点心、送花、陪她休息，花店也会开门；Lv. 4 才可以摸摸；Lv. 5 最后开放洗香香和观星台。打 3 次招呼进入下一阶段，之后每阶段聊 3 次天就会更熟一点，每次间隔至少 3 秒。</p><p>她睡着的时候，只能小声说句话。点心、洗香香和陪她休息只能在合适的地方做，比如洗香香要回家。</p><p>聊天、送礼、陪玩的时候，她会不经意露出自己的喜好。发现的内容会收进「她的喜好图鉴」，没发现的条目会给一条线索。</p><p>进入新阶段会出现一页小故事。「回忆小册」记录实际发生的互动，重复互动不会刷出重复回忆。陪玩时在 15 秒内尽量接住星星。</p><p>进度只保存在这台设备的浏览器里，没有账号或同步。清除浏览器数据会清除进度。</p></div></dialog>
+  <dialog id="help-dialog"><div class="dialog-content"><button class="dialog-close round" id="help-close" aria-label="关闭说明"><svg aria-hidden="true"><use href="#i-close"/></svg></button><span class="eyebrow">A LITTLE GUIDE</span><h2>从陌生人，慢慢认识</h2><p>此游戏纯为虚构。</p><p>小镇跟着你设备上的时间走。她有自己的作息：早上在家，上午去书店，中午在面包坊，下午喝茶，傍晚去湖边，夜里睡觉。你在哪个时间来，就会遇到正在做那件事的她。她不在的时候，打开小镇地图去找她。</p><p>Lv. 1 是陌生人，只能打招呼；Lv. 2 开放聊天、接星星，以及书店和公园；Lv. 3 能带点心、送花、陪她休息，花店也会开门；Lv. 4 才可以摸摸；Lv. 5 最后开放洗香香和观星台。打 3 次招呼进入下一阶段，之后每阶段聊 3 次天就会更熟一点，每次间隔至少 3 秒。</p><p>她睡着的时候，只能小声说句话。点心、洗香香和陪她休息只能在合适的地方做，比如洗香香要回家。</p><p>随时可以点开「小夜灯」进入「睡不着的角落」：放一段轻柔的白噪音陪着入睡，或轻轻给现实世界的呱发个小信号。</p><p>聊天、送礼、陪玩的时候，她会不经意露出自己的喜好。发现的内容会收进「她的喜好图鉴」，没发现的条目会给一条线索。</p><p>进入新阶段会出现一页小故事。「回忆小册」记录实际发生的互动，重复互动不会刷出重复回忆。陪玩时在 15 秒内尽量接住星星。</p><p>进度只保存在这台设备的浏览器里，没有账号或同步。清除浏览器数据会清除进度。</p></div></dialog>
   <dialog id="play-dialog"><div class="play-content"><div class="play-top"><div><span class="eyebrow">CATCH A LITTLE JOY</span><h2 id="play-title">一起接星星</h2></div><button id="play-close" class="round" aria-label="结束陪玩"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="play-status"><span>接住 <strong id="play-score">0</strong> 颗</span><span id="play-time">15 秒</span></div><div class="star-field" id="star-field"><div class="play-intro" id="play-intro"><span>✦</span><h3>一起玩一小局接星星？</h3><p>15 秒，试试能接住多少颗。</p><button class="primary-button" id="play-start">开始接星星</button></div></div><p class="play-tip">点一下发亮的星星就能接住。每颗停留 2.6 秒。</p></div></dialog>
   <dialog id="chat-dialog" aria-labelledby="chat-title"><div class="dialog-content chat-content"><button class="dialog-close round" id="chat-close" aria-label="关闭聊天"><svg aria-hidden="true"><use href="#i-close"/></svg></button><span class="eyebrow">A LITTLE CONVERSATION</span><h2 id="chat-title">今天，聊些什么？</h2><p class="chat-intro" id="chat-intro">选一个小话题。想好再说也可以。</p><div id="chat-topics" class="chat-view"></div><div id="chat-choices" class="chat-view" hidden></div><div id="chat-answer" class="chat-view" hidden><div class="chat-reply"><span class="reply-mark" aria-hidden="true">“</span><p id="chat-reply" role="status"></p></div><p id="chat-saved" class="chat-saved"></p><button class="primary-button" id="chat-done">好</button></div></div></dialog>
   <dialog id="story-dialog" aria-labelledby="story-title"><div class="dialog-content story-content"><button class="dialog-close round" id="story-close" aria-label="收起故事"><svg aria-hidden="true"><use href="#i-close"/></svg></button><span class="eyebrow">ANOTHER LITTLE PAGE</span><div class="story-picture" aria-hidden="true"><span class="story-window"></span><svg id="story-icon"><use href="#i-sun"/></svg><span class="story-number" id="story-number">01</span></div><h2 id="story-title">门口的一句你好</h2><p id="story-scene"></p><blockquote id="story-quote"></blockquote><p class="story-unlock" id="story-unlock"></p><button class="primary-button" id="story-done">把这一页收好</button></div></dialog>
